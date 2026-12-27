@@ -61,7 +61,9 @@ dotfiles/
 │   ├── kubectl.sh
 │   └── ssh-github.sh
 └── configs/              # dotfile templates (copied to $HOME)
-    └── zsh/.zshrc
+    └── zsh/
+        ├── .zshrc
+        └── .p10k.zsh     # Powerlevel10k prompt config
 ```
 
 ## Design
@@ -72,7 +74,7 @@ dotfiles/
 
 **Idempotent.** Safe to re-run — each module skips if already installed.
 
-**Config templates.** Files in `configs/` are copied to `$HOME`. Machine-specific overrides go in `~/.zshrc.local`, etc.
+**Config templates.** Files in `configs/` are copied to `$HOME`. They include a Powerlevel10k config (`.p10k.zsh`), so a new machine shows the prompt without the configuration wizard. The prompt needs a Nerd Font in the terminal. Machine-specific overrides go in `~/.zshrc.local`, etc.
 
 ## Development
 
@@ -118,7 +120,7 @@ The hooks will automatically:
 
 - [x] Core modules (ssh-github, zsh, ohmyzsh, python, node, claude)
 - [x] Cloud tooling (aws, kubectl)
-- [x] Config templates (.zshrc)
+- [x] Config templates (.zshrc, .p10k.zsh)
 - [x] Pre-commit hooks (shfmt, shellcheck)
 - [ ] CI smoke test
 
